@@ -8,10 +8,10 @@ export type NotificationSettings = {
   times: [TimeOfDay, TimeOfDay, TimeOfDay];
 };
 
-// Pour chaque sujet : combien de versets il a fournis, et lesquels sont déjà passés
-// dans le cycle en cours.
+// lastSubject sert au tourniquet entre sujets. usedInCycle garde, pour chaque sujet,
+// les versets déjà envoyés depuis le dernier épuisement de son stock.
 export type RotationState = {
-  servedCount: Partial<Record<SubjectId, number>>;
+  lastSubject: SubjectId | null;
   usedInCycle: Partial<Record<SubjectId, string[]>>;
 };
 
@@ -52,7 +52,7 @@ export const DEFAULT_STATE: PersistedState = {
   subjects: [],
   notifications: { enabled: true, perDay: 1, times: DEFAULT_TIMES },
   textScale: 1,
-  rotation: { servedCount: {}, usedInCycle: {} },
+  rotation: { lastSubject: null, usedInCycle: {} },
   scheduled: [],
   history: [],
   favorites: [],
