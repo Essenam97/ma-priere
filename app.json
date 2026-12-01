@@ -27,7 +27,13 @@
       "expo-router",
       "expo-background-task",
       "expo-splash-screen",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      [
+        "expo-notifications",
+        {
+          "color": "#3D6657"
+        }
+      ]
     ],
     "scheme": "mapriere"
   }
