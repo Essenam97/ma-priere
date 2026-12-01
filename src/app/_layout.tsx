@@ -1,13 +1,12 @@
-import '../services/backgroundTask';
-
 import * as Notifications from 'expo-notifications';
 import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import { getVerse } from '../data/verses';
+// Ce module définit aussi la tâche de fond au chargement : je l'importe tôt.
 import { registerBackgroundReschedule } from '../services/backgroundTask';
 import { configureNotificationHandler, rescheduleNotifications, verseIdFromResponse } from '../services/notifications';
 import { hydrateStore, useHydrated } from '../state/store';
@@ -16,8 +15,13 @@ import { useTheme } from '../theme/theme';
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 configureNotificationHandler();
 
+// Le web ne gère pas les réponses aux notifications. Je ne vise pas le web, mais je garde
+// l'aperçu web utilisable pour vérifier les écrans.
+const useLastNotificationResponse =
+  Platform.OS === 'web' ? () => null : Notifications.useLastNotificationResponse;
+
 function useNotificationNavigation(ready: boolean) {
-  const response = Notifications.useLastNotificationResponse();
+  const response = useLastNotificationResponse();
   const handled = useRef<string | null>(null);
 
   useEffect(() => {

@@ -28,6 +28,7 @@ export async function ensureChannel() {
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
     name: 'Versets du jour',
     description: 'Un verset biblique lié à vos sujets de prière',
+    // eslint-disable-next-line import/namespace -- l'enum est bien réexporté à l'exécution
     importance: Notifications.AndroidImportance.DEFAULT,
   });
 }

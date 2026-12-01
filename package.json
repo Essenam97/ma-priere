@@ -27,6 +27,8 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^22.20.7",
     "@types/react": "~19.3.0",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
     "jest": "^30.5.2",
     "jest-expo": "~58.0.16",
     "tsx": "^4.23.15",
@@ -41,7 +43,8 @@
     "test": "jest",
     "verses:build": "tsx scripts/build-verses.ts",
     "verses:verify": "tsx scripts/verify-verses.ts",
-    "verses:review": "tsx scripts/build-review.ts"
+    "verses:review": "tsx scripts/build-review.ts",
+    "lint": "expo lint"
   },
   "private": true,
   "jest": {

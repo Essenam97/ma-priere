@@ -14,7 +14,8 @@ import { useAppState } from '../../state/store';
 
 function todayLabel(date: Date) {
   try {
-    return date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const label = date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    return label.charAt(0).toUpperCase() + label.slice(1);
   } catch {
     return '';
   }
@@ -49,7 +50,7 @@ export default function TodayScreen() {
 
   return (
     <Screen>
-      <AppText variant="caption" muted style={{ textTransform: 'capitalize' }}>
+      <AppText variant="caption" muted>
         {todayLabel(now)}
       </AppText>
       <VerseCard verse={shown.verse} subjectId={shown.subjectId} />
