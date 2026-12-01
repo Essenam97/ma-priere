@@ -47,3 +47,12 @@ export async function completeOnboarding({ askPermission }: { askPermission: boo
   updateState((state) => ({ ...state, onboardingDone: true }));
   await rescheduleNotifications().catch(() => undefined);
 }
+
+export function toggleFavorite(verseId: string) {
+  updateState((state) => ({
+    ...state,
+    favorites: state.favorites.includes(verseId)
+      ? state.favorites.filter((id) => id !== verseId)
+      : [verseId, ...state.favorites],
+  }));
+}

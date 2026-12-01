@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 
 import { AppText } from '../../components/AppText';
 import { Screen } from '../../components/Screen';
+import { VerseActions } from '../../components/VerseActions';
 import { VerseCard } from '../../components/VerseCard';
 import { SUBJECT_IDS, type SubjectId } from '../../data/subjects';
 import { getVerse } from '../../data/verses';
@@ -20,6 +21,7 @@ export default function VerseScreen() {
   return (
     <Screen>
       <VerseCard verse={verse} subjectId={subjectId} />
+      <VerseActions verse={verse} />
     </Screen>
   );
 }
